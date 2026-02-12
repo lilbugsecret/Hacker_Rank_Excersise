@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    function birthday(s, d, m) {
+      let count = 0;
+      for (let i = 0; i <= s.length - m; i++) {
+        let doan = s.slice(i, i + m);
+        let sum = doan.reduce((rs, val) => rs + val, 0);
+        if (sum === d) {
+          count++;
+        }
+      }
+      return count;
+    }
+    const s = [1, 2, 1, 3, 2];
+    const d = 3;
+    const m = 2;
+    console.log(birthday(s, d, m));
+  </script>
+</html>

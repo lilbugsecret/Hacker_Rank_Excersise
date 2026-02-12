@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    let ar = [1, 4, 4, 4, 5, 3, 8];
+    function migratoryBirds(arr) {
+      let count = new Array(Math.max(...arr) + 1).fill(0);
+      for (let i = 0; i < arr.length; i++) {
+        let bird = ar[i];
+        count[bird]++;
+      }
+      let max = 0;
+      let birdMax = 0;
+      for (let i = 1; i < count.length; i++) {
+        if (count[i] > max) {
+          max = count[i];
+          birdMax = i;
+        }
+      }
+      console.log(count);
+      return birdMax;
+    }
+    console.log(migratoryBirds(ar));
+  </script>
+</html>

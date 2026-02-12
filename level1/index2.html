@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const bills = [100, 250, 400, 120];
+
+    function sumBigArray(ar) {
+      const finaly = ar.reduce((rs, val) => {
+        const tax = val > 200 ? 1.15 : 1.1;
+        return rs + val * tax;
+      }, 0);
+      return finaly;
+    }
+    console.log(sumBigArray(bills));
+  </script>
+</html>

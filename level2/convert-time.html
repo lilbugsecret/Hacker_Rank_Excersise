@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    // Test thử các ca khó nhất:
+    function convertTime(s) {
+      let modifier = s.slice(-2);
+      let hours = s.slice(0, 2);
+      let minutes = s.slice(3, 5);
+      let seconds = s.slice(6, 8);
+      //   let [hour, minute, second] = s.slice(0, 8).split(":");
+      if (modifier === "AM") {
+        if (hours === "12") {
+          hours = "00";
+        }
+      } else {
+        if (hours !== "12") {
+          hours = parseInt(hours) + 12;
+        }
+      }
+      return `${hours}:${minutes}:${seconds}`;
+    }
+    let now = "12:40:04AM";
+    console.log(convertTime(now));
+  </script>
+</html>

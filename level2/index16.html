@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const arr = [10, 20, 20, 10, 10, 30, 50, 10, 20];
+    function checkTat(ar) {
+      const max = Math.max(...ar);
+      const count = new Array(max + 1).fill(0);
+      let total = 0;
+      for (let i = 0; i < ar.length; i++) {
+        let tat = ar[i];
+        count[tat]++;
+      }
+      for (let i = 0; i < count.length; i++) {
+        if (count[i] > 1) {
+          total += Math.floor(count[i] / 2);
+        }
+      }
+      return total;
+    }
+    console.log(checkTat(arr));
+  </script>
+</html>

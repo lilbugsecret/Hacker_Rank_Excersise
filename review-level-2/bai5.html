@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const arr = [3, 2, 3, 2, 4, 4];
+
+    function countOk(ar) {
+      const max = Math.max(...ar);
+      const element = [];
+
+      ar.forEach((val, index) => {
+        if (val === max) {
+          element.push(index);
+        }
+      });
+
+      console.log(
+        `Có ${element.length} ngọn nến ở các vị trí: ${element.join(",")} là ${max}`,
+      );
+    }
+
+    countOk(arr);
+  </script>
+</html>

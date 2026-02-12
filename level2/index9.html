@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    function breakScore(ar) {
+      let max = ar[0];
+      let min = ar[0];
+      let countMax = 0;
+      let countMin = 0;
+      for (let i = 1; i < ar.length; i++) {
+        const score = ar[i];
+        if (max < score) {
+          max = score;
+          countMax++;
+        } else if (min > score) {
+          min = score;
+          countMin++;
+        }
+      }
+      const [maxA, minB] = [countMax, countMin];
+      console.log([maxA, minB]);
+    }
+    breakScore([10, 5, 20, 20, 4, 5, 2, 25, 1]);
+  </script>
+</html>

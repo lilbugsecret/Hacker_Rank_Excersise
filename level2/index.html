@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    arr = [
+      [11, 2, 4],
+      [4, 5, 6],
+      [10, 8, -12],
+    ];
+    function MinusAbsAr(ar) {
+      let primary = 0;
+      let secondary = 0;
+      for (let i = 0; i < ar.length; i++) {
+        let j = i;
+        primary += ar[i][j];
+        secondary += ar[i][ar.length - 1 - j];
+      }
+      return Math.abs(primary - secondary);
+    }
+    console.log(MinusAbsAr(arr));
+  </script>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    function bonAppetit(bill, k, b) {
+      let sumBill = bill.reduce((rs, val) => rs + val, 0);
+      let actual_anna = (sumBill - bill[k]) / 2;
+      if (actual_anna === b) {
+        console.log("correct");
+      } else {
+        console.log(
+          `incorrect because She take him ${b} - she just take ${actual_anna}`,
+        );
+      }
+      console.log(actual_anna);
+    }
+    const ar = [3, 10, 2, 9];
+    bonAppetit(ar, 1, 12); // 24 - 2 / 2
+  </script>
+</html>

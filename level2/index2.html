@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    //positive, negative, zello (count / .length)
+    const arr = [1, 1, 0, -1, -1, 1];
+    function plusMinus(ar) {
+      let n = ar.length;
+      const count = ar.reduce(
+        (result, val) => {
+          val > 0 ? result[0]++ : val < 0 ? result[1]++ : result[2]++;
+          return result;
+        },
+        [0, 0, 0],
+      );
+      return count.forEach((counts) => console.log((counts / n).toFixed(6)));
+    }
+    plusMinus(arr);
+
+    // function plusMinus(ar) {
+    //   let positive = 0;
+    //   let negative = 0;
+    //   let zero = 0;
+    //   let n = ar.length;
+    //   for (let i = 0; i < n; i++) {
+    //     arr[i] > 0 ? positive++ : arr[i] < 0 ? negative++ : zero++;
+    //   }
+    //   const [duong, am, khong] = [positive / n, negative / n, zero / n];
+    //   console.log(duong);
+    //   console.log(am);
+    //   console.log(khong);
+    // }
+  </script>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const arr = [1, 2, 3, 4, 5];
+    function maxSum(ar) {
+      const MAX = Math.max(...ar);
+      const MIN = Math.min(...ar);
+      const total = ar.reduce((rs, val) => rs + val, 0);
+      console.log(total - MAX, total - MIN);
+    }
+    maxSum(arr);
+  </script>
+</html>

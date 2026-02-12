@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const arr = [10, 20, 20, 10, 10, 30, 50, 10, 20];
+
+    function checkok(ar) {
+      // 1. Tạo mảng đếm đủ lớn (ở đây màu lớn nhất là 50 nên dùng 51)
+      // Để an toàn với mọi test case, nên dùng Map hoặc Object như tớ nói lúc trước
+      const count = new Array(101).fill(0);
+      let totalPairs = 0;
+
+      // 2. Đếm số lượng mỗi màu
+      for (let i = 0; i < ar.length; i++) {
+        let color = ar[i];
+        count[color]++;
+      }
+
+      // 3. Duyệt qua mảng đếm để tính số ĐÔI
+      for (let i = 0; i < count.length; i++) {
+        if (count[i] > 1) {
+          // Ví dụ: màu 10 có 4 chiếc -> 4 / 2 = 2 đôi
+          // Dùng Math.floor để lấy phần nguyên (3 chiếc cũng chỉ tính là 1 đôi)
+          totalPairs += Math.floor(count[i] / 2);
+        }
+      }
+
+      return totalPairs;
+    }
+
+    console.log(checkok(arr)); // Output: 3
+  </script>
+</html>

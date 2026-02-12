@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    // 1 danh sách mảng cart
+    // y/c tính tổng giá của mỗi cart. nếu hóa đơn > 500 => -50k
+    class Cart {
+      #name;
+      #price;
+      #category;
+      constructor(name = "item", price = 0, category = false) {
+        this.name = name;
+        this.price = price;
+        this.category = category;
+      }
+      get name() {
+        return this.#name;
+      }
+      set name(newVal) {
+        if (typeof newVal !== "string" || !newVal.trim()) {
+          throw new Error("Lỗi nhập giá trị name!");
+        }
+        this.#name = newVal;
+      }
+
+      get price() {
+        return this.#price;
+      }
+
+      set price(newVal) {
+        if (typeof newVal !== "number" || newVal < 0) {
+          throw new Error("Lỗi nhập giá trị price!");
+        }
+        this.#price = newVal;
+      }
+
+      get category() {
+        return this.#category ? "food" : "restronics";
+      }
+      set category(newVal) {
+        if (typeof newVal !== "boolean") {
+          throw new Error("Lỗi giá trị nhập category(true or false)!");
+        }
+        this.#category = newVal;
+      }
+      toString() {
+        console.log(
+          `${this.#name} - ${this.#price} - ${this.#category ? "food" : "restronics"}`,
+        );
+      }
+    }
+    const row = [
+      ["fish", 150000, true],
+      ["lamp", 500000, false],
+      ["fan", 122000, false],
+      ["mouse", 130000, false],
+      ["meat", 250000, true],
+    ];
+    const arr = row.map((data) => new Cart(...data));
+
+    function sumBigArray(ar) {
+      let total = 0;
+      for (let i = 0; i < ar.length; i++) {
+        let tax = ar[i].price;
+        total += tax >= 500000 ? tax - 50 : tax;
+      }
+      return total;
+    }
+    const result = arr.reduce((rs, { price }) => {
+      return rs + (price >= 500000 ? price - 50 : price);
+    }, 0);
+
+    try {
+      const item = arr[0];
+      item.toString();
+      item.name = "f";
+      item.price = 1;
+      item.category = false;
+      item.toString();
+    } catch (er) {
+      console.error(er.message);
+    }
+
+    console.log(result);
+    console.log(sumBigArray(arr));
+  </script>
+</html>

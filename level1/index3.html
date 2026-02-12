@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const array = [100, 111, 105, 104, 103];
+    function findMaxAr(ar) {
+      return ar.reduce((rs, val) => (rs > val ? rs : val));
+    }
+    console.log(findMaxAr(array));
+  </script>
+</html>

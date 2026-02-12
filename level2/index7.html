@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    function kangaroo(i1, v1, i2, v2) {
+      if (v1 <= v2) {
+        return "No";
+      }
+      return v1 > v2 && (i2 - i1) % (v1 - v2) === 0 ? "Yes" : "No";
+    }
+    console.log(kangaroo(0, 3, 0, 3)); // YES
+    console.log(kangaroo(0, 2, 5, 3)); // NO
+    console.log(kangaroo(0, 4, 5, 1)); // NO
+    console.log(kangaroo(2, 4, 10, 2)); // YES
+  </script>
+</html>

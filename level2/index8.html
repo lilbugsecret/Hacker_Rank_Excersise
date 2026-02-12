@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    function check(a, b) {
+      const start = Math.max(...a);
+      const end = Math.min(...b);
+      let count = 0;
+      for (let i = start; i <= end; i++) {
+        const isA = a.every((xa) => i % xa === 0);
+        const isB = b.every((xb) => xb % i === 0);
+        if (isA && isB) {
+          count++;
+        }
+      }
+      return count;
+    }
+    console.log(check([2, 4], [16, 32, 96]));
+  </script>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const arr = [1, 2, 3, 4, 5];
+    function tinhMaxMin(ar) {
+      const total = ar.reduce((rs, val) => {
+        rs += val;
+        return rs;
+      });
+      const max = total - Math.max(...ar);
+      const min = total - Math.min(...ar);
+      console.log(max, min);
+    }
+    tinhMaxMin(arr);
+  </script>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    // khoang cach cua cay tao/cam co trong khoang vi tri cua ngoi nha hay k
+    // function distanceCheck(start, end, indexA, indexO, apples, oranges) {
+    //   const apple = apples.reduce((count, val) => {
+    //     const index = indexA + val; // Lấy vị rơi = start của cây Táo + khoảng cách rơi
+    //     const isIn = index >= start && index <= end; // Nếu khoảng cách rơi mà >=  start ngôi nhà và end ngôi nhà
+    //     return isIn ? count + 1 : count;
+    //   }, 0);
+    //   const orange = oranges.reduce((count, val) => {
+    //     const index = indexO + val;
+    //     const isIn = index >= start && index <= end;
+    //     return isIn ? count + 1 : count;
+    //   }, 0);
+    //   console.log(apple);
+    //   console.log(orange);
+    // }
+    function distanceCheck(start, end, indexA, indexO, apples, oranges) {
+      let orange = 0;
+      let apple = 0;
+      for (const x of apples) {
+        const i = indexA + x;
+        if (i >= start && i <= end) {
+          apple += 1;
+        }
+      }
+      for (const x of oranges) {
+        const i = indexO + x;
+        if (i >= start && i <= end) {
+          orange += 1;
+        }
+      }
+      console.log(apple);
+      console.log(orange);
+    }
+    distanceCheck(7, 11, 5, 16, [2, 3, -2], [5, -5, 4]); // output 2 : 1
+  </script>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    function divisibleSumPairs(n, k, ar) {
+      // Write your code here
+      let count = 0;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          if ((ar[i] + ar[j]) % k === 0) {
+            console.log(`${ar[i]} - ${ar[j]}`);
+            count++;
+          }
+        }
+      }
+      return count;
+    }
+    const ar = [1, 3, 2, 6, 1, 2],
+      k = 3;
+    n = 6;
+    console.log(divisibleSumPairs(n, k, ar));
+  </script>
+</html>

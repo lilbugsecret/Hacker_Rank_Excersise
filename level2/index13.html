@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    function dayOfProgrammer(year) {
+      if (year === 1918) {
+        // Trường hợp đặc biệt duy nhất
+        return "26.09.1918";
+      }
+
+      // Kiểm tra năm nhuận cho Julian và Gregorian
+      let isLeap = false;
+
+      if (year < 1918) {
+        // Lịch Julian
+        isLeap = year % 4 === 0;
+      } else {
+        // Lịch Gregorian
+        isLeap = year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
+      }
+
+      // Trả về kết quả dựa trên việc có nhuận hay không
+      return isLeap ? `12.09.${year}` : `13.09.${year}`;
+    }
+    console.log(dayOfProgrammer(1800));
+  </script>
+</html>
